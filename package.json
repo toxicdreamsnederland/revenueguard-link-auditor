@@ -1,0 +1,18 @@
+{
+  "name": "revenueguard-link-auditor",
+  "version": "1.0.0",
+  "description": "Catch dead 404s, silent HTTP 200 Out-of-Stock SKUs, and stripped affiliate tracking parameters from CI or terminal.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://revenueguard.dynonode.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/toxicdreamsnederland/revenueguard-link-auditor.git"
+  },
+  "bin": {
+    "revenueguard": "./bin/cli.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
