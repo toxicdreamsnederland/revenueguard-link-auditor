@@ -1,0 +1,20 @@
+name: 'RevenueGuard Affiliate & Link Leak Check'
+description: 'Checks buying-guide or store URLs for HTTP 404, silent 200 Out-of-Stock signals, and stripped ?tag= affiliate redirects.'
+author: 'DynoNode (Toxic Dreams)'
+branding:
+  icon: 'link'
+  color: 'green'
+inputs:
+  urls:
+    description: 'Space-separated list of URLs to inspect'
+    required: true
+  fail_on_leak:
+    description: 'Fail CI step if leaks are found (true/false)'
+    required: false
+    default: 'true'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run RevenueGuard Link Audit
+      shell: bash
+      run: node "${{ github.action_path }}/bin/cli.mjs" ${{ inputs.urls }} ${{ inputs.fail_on_leak == 'true' && '--fail-on-leak' || '' }}
